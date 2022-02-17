@@ -52,3 +52,8 @@ func main() {
 	print("\n");
 }
 ```
+
+***
+[Next step: 8]()
+
+[Previous step: 6](https://github.com/justinmgarrigus/JGPL/wiki/Program-Reduction%3A-Step-6)
