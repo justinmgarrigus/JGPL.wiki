@@ -104,3 +104,7 @@ func main() {
 	print("\n");
 }
 ```
+
+***
+[Next step: 10]()
+[Previous step: 8]()
