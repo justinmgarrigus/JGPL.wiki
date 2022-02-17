@@ -38,3 +38,8 @@ func main() {
 	<Path><ID>([<Passed_Value>{, <Passed_Value>}]); 
 }
 ```
+
+***
+[Next step: 7](https://github.com/justinmgarrigus/JGPL/wiki/Program-Reduction%3A-Step-7)
+
+[Previous step: 5](https://github.com/justinmgarrigus/JGPL/wiki/Program-Reduction%3A-Step-5)
