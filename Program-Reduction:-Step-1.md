@@ -1,3 +1,7 @@
+Step 1 in the derivation of the [linear equation reduction program](https://github.com/justinmgarrigus/JGPL/wiki/Three-Variable-Linear-Equation-Solver). 
+
+***
+
 ```
 <Program>
 ```
