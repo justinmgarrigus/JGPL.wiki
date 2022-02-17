@@ -38,3 +38,8 @@ func main() {
 	<Function_Call>;
 }
 ```
+
+***
+[Next step: 6](https://github.com/justinmgarrigus/JGPL/wiki/Program-Reduction%3A-Step-6)
+
+[Previous step: 4](https://github.com/justinmgarrigus/JGPL/wiki/Program-Reduction%3A-Step-4)
