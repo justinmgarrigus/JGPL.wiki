@@ -28,6 +28,7 @@ define namespace RowOps:
 			newRow = Row 
 			increase index from 0 to 4:
 				newRow values at index = values at index
+			return newRow 
 		
 		define statement display <Row this>: 
 			increase index from 0 to 4: 
