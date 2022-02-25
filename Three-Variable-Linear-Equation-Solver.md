@@ -1,145 +1,98 @@
 ```
-#DECLARE int := { INDEX_X, INDEX_Y }; 
-#DECLARE RowOps.matrix := { MATRIX }; 
-
-#ASSIGN RowOps.INDEX_A := INDEX_X;
-#ASSIGN RowOps.INDEX_B := INDEX_Y; 
-
-namespace RowOps {
-	#DECLARE int := { INDEX_A, INDEX_B, STORAGE_A, STORAGE_B };
-	#DECLARE double := { STORAGE_DOUBLE }; 
-	#DECLARE row := { STORAGE_ROW }; 
+define namespace RowOps: 
+	define class Row:
+		values = double[4]
+		
+		define statement multiply <Row this> by <numeric scalar>: 
+			for each value in values:
+				multiply value by scalar
+		
+		define statement increase <Row this> by <Row other>:
+			increase index from 0 to 4:
+				increase values at index by other values at index
+		
+		define statement normalize <Row this>: 
+			index = start index
+			scalar = values at index
+			increase index to 4: 
+				divide values at index by scalar
+		
+		define value start index
+		define value start index of <Row this>:
+			increase index from 0 to 4: 
+				if values at index is not 0: 
+					return index
+			return 0
+		
+		define value copy <Row this>:
+			newRow = Row 
+			increase index from 0 to 4:
+				newRow values at index = values at index
+		
+		define statement display <Row this>: 
+			increase index from 0 to 4: 
+				display value
+				if index is not 3: 
+					display " "
 	
-	struct row {
-		$STORE double[] := { VALUES[4] };
+	define class Matrix: 
+		rows = Row[3] 
 		
-		func multiply(scalar = STORAGE_DOUBLE, i = INDEX_A) {
-			for (i = 0; i < 4; i++) {
-				VALUES[i] = VALUES[i] * scalar;
-			}
-		}
-		
-		func add(row = STORAGE_ROW, i = INDEX_A) {
-			for (i = 0; i < 4; i++) {
-				VALUES[i] = VALUES[i] + row.VALUES[i]; 
-			}
-		}
-		
-		func normalize(start_index = INDEX_A, counter = INDEX_B) {
-			start_index(i = start_index);
-			for (counter = start_index; counter < 4; counter++) { 
-				VALUES[i] /= scalar; 
-			}
-		}
-		
-		// Provides the index of the first value. 
-		// [1, 7, 0, 3] = 0
-		// [0, 0, 15, 0] = 2
-		// [0, 0, 0, 0] = 4 (in this case, there is no first value, so it yields the size of the row). 
-		func start_index(i = INDEX_A) {
-			for (i = 0; i < 4; i++) {
-				if (VALUES[i] != 0) {
-					return; 
-				}
-			}
-		}
-		
-		func print(i = INDEX_A) {
-			for (i = 0; i < 4; i++) {
-				print(VALUES[i]); 
-				if (i != 3) {
-					print(" "); 
-				}
-			}
-		}
-	}
-
-	struct matrix {
-		$STORE row[] := { ROWS[3] }; 
-		
-		func reduce(base = STORAGE_A, to_reduce = STORAGE_B, i = INDEX_A) {
-			// i (INDEX_A) = start index 
-			ROWS[base].start_index(); 
+		define statement reduce row <int toReduceIndex> from row <int baseIndex>: 
+			toReduce = rows at toReduceIndex 
+			base = rows at baseIndex 
 			
-			// result of expression is stored in the location scalar points to
-			ROWS[base].multiply(scalar = ROWS[to_reduce].VALS[i] / ROWS[base].VALS[i] * -1); 
+			index = start index of base 
+			scalar = divide toReduce values at index by base values at index 
 			
-			// reference to ROWS[base] stored in location row field points to
-			ROWS[to_reduce].add(row = ROWS[base])
-		}
+			baseCopy = copy base
+			multiply baseCopy by -scalar
+			increment toReduce by baseCopy
 		
-		// Note: this function accepts no parameters to redefine variables! This means if the 
-		// user wants to invoke this function with custom variables, they must redefine the 
-		// variables for the entire namespace.
-		func reduce() {
-			base = STORAGE_A;
-			to_reduce = STORAGE_B; 
-			
-			reduce(base = 0, to_reduce = 1);
-			reduce(base = 0, to_reduce = 2);
-			reduce(base = 1, to_reduce = 2);
-			ROWS[2].normalize(); 
-			
-			reduce(base = 2, to_reduce = 1);
-			reduce(base = 2, to_reduce = 0); 
-			ROWS[1].normalize(); 
-			
-			reduce(base = 1, to_reduce = 0); 
-			ROWS[0].normalize();
-			
-			// compromise for in-place multiplication; these rows may get un-normalized. 
-			ROWS[1].normalize(); 
-			ROWS[2].normalize();
-		}
+		define statement reduce <Matrix this>: 
+			reduce row 1 from row 0
+			reduce row 2 from row 0
+			reduce row 2 from row 1
+			normalize rows at 2
+			reduce row 1 from row 2 
+			reduce row 0 from row 2
+			normalize rows at 1 
+			reduce row 0 from row 1 
+			normalize rows at 0
 		
-		func print(i = INDEX_B) {
-			// row.print uses INDEX_A
-			print("["); 
-			for (i = 0; i < 3; i++) {
-				if (i > 0) {
-					print(" "); 
-				}
+		define statement display <Matrix this>:
+			display "[" 
+			increase index from 0 to 3 {
+				if index is not 0
+					display " "
 				
-				ROWS[i].print();
-
-				if (i != 2) {
-					print("\n"); 
-				}
-			}
-			print("]\n"); 
-		}
-	}
-}
-
-func main() {
-	x = INDEX_X;
-	y = INDEX_Y; 
-	matrix = MATRIX; 
-
-	print("Enter a 4x3 matrix to solve. Values are inputted row-wise.\n"); 
-	for (y = 0; y < 3; y++) {
-		for (x = 0; x < 4; x++) {
-			print("(");
-			print(x); 
-			print(", ");
-			print(y); 
-			print("): "); 
-			matrix.ROWS[y].VALS[x] = int_input(); 
-		}
-	}
+				display rows at index 
+				
+				if rows not 2
+					display "\n"
+					
+					
+define function main(): 
+	matrix = Matrix 
 	
-	matrix.print(); 
-	matrix.reduce(); 
-	matrix.print(); 
+	display "Enter a 4x3 matrix to solve. Values are inputted row-wise.\n" 
+	increase y from 0 to 3: 
+		increase x from 0 to 4: 
+			display "("
+			display x
+			display ", "
+			display y 
+			display "): "
+			matrix rows at y values at x = int input 
 	
-	print("Solution: x1 = ");
-	print($matrix.ROWS[0].VALS[3]); 
+	display matrix 
+	reduce matrix
+	display matrix 
 	
-	print(", x2 = ");
-	print($matrix.ROWS[1].VALS[3]);
-	
-	print(", x3 = "); 
-	print($matrix.ROWS[2].VALS[3]); 
-	print("\n");
-}
+	display "Solution: x1 = " 
+	display matrix rows at 0 values at 3
+	display ", x2 = " 
+	display matrix rows at 1 values at 3
+	display ", x3 = " 
+	display matrix rows at 2 values at 3
 ```
