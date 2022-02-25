@@ -73,7 +73,7 @@ define namespace RowOps:
 					display "\n"
 					
 					
-define function main: 
+define main: 
 	matrix = Matrix 
 	
 	display "Enter a 4x3 matrix to solve. Values are inputted row-wise.\n" 
